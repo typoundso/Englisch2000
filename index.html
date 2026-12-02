@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>English 2000 – Vokabeltrainer</title>
+<style>
+:root{color-scheme:light;--navy:#172554;--blue:#2563eb;--bg:#f3f6fb;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:#172033;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:white;margin:calc(-1 * env(safe-area-inset-top)) -16px 18px;padding:26px 20px 22px;border-radius:0 0 24px 24px}
+h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#cbd5e1;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.stat,.panel{background:white;border-radius:16px;padding:14px;box-shadow:0 3px 14px #0f172a0b}
+.stat strong{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:8px 0 18px}.bar{height:100%;background:#2563eb;width:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+select,button{font:inherit;border:0;border-radius:12px;padding:12px 14px}
+select{background:white;flex:1;min-width:130px;color:#172033}
+button{cursor:pointer;font-weight:650}.primary{background:var(--blue);color:white}.light{background:#e8eef9;color:var(--navy)}.good{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#991b1b}
+.card{background:white;border-radius:24px;min-height:260px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 30px #0f172a12;margin:12px 0}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}.word{font-size:38px;font-weight:750;margin:22px 0 12px;overflow-wrap:anywhere}.answer{font-size:25px;font-weight:650;color:var(--blue);min-height:35px}.hint{font-size:13px;color:var(--muted);margin-top:20px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.actions button{padding:16px 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.small{font-size:12px;color:var(--muted)}.section-title{font-size:17px;font-weight:700;margin:22px 0 10px}
+input{width:100%;border:0;border-radius:12px;padding:13px;font:inherit;background:white;margin:8px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
+.hidden{display:none}
+</style></head><body>
+<header><h1>English 2000</h1><p>Dein persönlicher Englisch-Vokabeltrainer</p></header>
+<div class="stats">
+ <div class="stat"><strong id="known">0</strong><span>Gewusst</span></div>
+ <div class="stat"><strong id="review">0</strong><span>Wiederholen</span></div>
+ <div class="stat"><strong id="total">0</strong><span>Im Paket</span></div>
+</div>
+<div class="row"><b>Dein Lernfortschritt</b><span class="small" id="pct">0 %</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="controls">
+<select id="direction"><option value="en">Englisch → Deutsch</option><option value="de">Deutsch → Englisch</option></select>
+<select id="filter"><option value="all">Alle Wörter</option><option value="new">Noch nicht gelernt</option><option value="missed">Wiederholen</option><option value="known">Gewusst</option></select>
+</div>
+<div class="row"><span class="small" id="counter">Karte 1</span><span class="small">Paket 1 · Grundwortschatz</span></div>
+<div class="card" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen">
+ <div class="eyebrow" id="side">Englisches Wort</div><div class="word" id="front">the</div><div class="answer" id="back"></div><div class="hint" id="hint">Tippe auf die Karte, um die Übersetzung zu sehen</div>
+</div>
+<div class="actions"><button class="bad" id="miss">× Noch üben</button><button class="good" id="know">✓ Gewusst</button></div>
+<div class="controls"><button class="light" id="prev">← Zurück</button><button class="primary" id="next" style="flex:1">Nächste Karte →</button></div>
+<div class="section-title">Tägliches Lernziel</div>
+<div class="panel"><div class="row"><b>20 Wörter pro Tag</b><span id="dailyText" class="small">0 / 20</span></div><div class="progress" style="margin-bottom:0"><div class="bar" id="dailyBar"></div></div></div>
+<div class="section-title">Hinweis</div><div class="panel small">Diese erste Version enthält das erste Lernpaket mit 99 Grundvokabeln. Dein Lernstand bleibt auf diesem iPhone in diesem Browser gespeichert. Weitere Pakete können ergänzt werden, bis der Trainer 2.000 Wörter umfasst.</div>
+<footer>Zum iPhone-Home-Bildschirm: Safari → Teilen → „Zum Home-Bildschirm“</footer>
+<script>
+const words = [["the", "der, die, das"], ["be", "sein"], ["to", "zu, nach, um"], ["of", "von"], ["and", "und"], ["a / an", "ein, eine"], ["in", "in, innerhalb"], ["that", "dass, das"], ["have", "haben"], ["I", "ich"], ["it", "es"], ["for", "für"], ["not", "nicht"], ["on", "auf, an"], ["with", "mit"], ["he", "er"], ["as", "als, wie"], ["you", "du, Sie, ihr"], ["do", "tun, machen"], ["at", "an, bei, um"], ["this", "dieser, diese, dieses"], ["but", "aber"], ["his", "sein, seine"], ["by", "von, durch, neben"], ["from", "von, aus"], ["they", "sie (Mehrzahl)"], ["we", "wir"], ["say", "sagen"], ["her", "ihr, sie"], ["she", "sie"], ["or", "oder"], ["will", "werden, wollen"], ["my", "mein, meine"], ["one", "eins, ein"], ["all", "alle, alles"], ["would", "würde"], ["there", "dort, da"], ["their", "ihr, ihre"], ["what", "was, welches"], ["so", "so, also"], ["up", "oben, hinauf"], ["out", "draussen, hinaus"], ["if", "wenn, falls"], ["about", "über, ungefähr"], ["who", "wer"], ["get", "bekommen, erhalten"], ["which", "welcher, welche, welches"], ["go", "gehen, fahren"], ["me", "mich, mir"], ["when", "wann, wenn"], ["make", "machen, herstellen"], ["can", "können"], ["like", "mögen, wie"], ["time", "Zeit"], ["no", "nein, kein"], ["just", "gerade, nur"], ["him", "ihn, ihm"], ["know", "wissen, kennen"], ["take", "nehmen"], ["people", "Menschen, Leute"], ["into", "in, hinein"], ["year", "Jahr"], ["your", "dein, deine, Ihr"], ["good", "gut"], ["some", "einige, etwas"], ["could", "könnte, konnte"], ["them", "sie, ihnen"], ["see", "sehen"], ["other", "andere, anderer"], ["than", "als (Vergleich)"], ["then", "dann, danach"], ["now", "jetzt"], ["look", "schauen, aussehen"], ["only", "nur, einzig"], ["come", "kommen"], ["its", "sein, seine (Sache/Tier)"], ["over", "über, vorbei"], ["think", "denken, glauben"], ["also", "auch"], ["back", "zurück, Rücken"], ["after", "nach, danach"], ["use", "benutzen, verwenden"], ["two", "zwei"], ["how", "wie"], ["our", "unser, unsere"], ["work", "Arbeit, arbeiten"], ["first", "erste, zuerst"], ["well", "gut, wohl"], ["way", "Weg, Art und Weise"], ["even", "sogar, selbst"], ["new", "neu"], ["want", "wollen, möchten"], ["because", "weil"], ["any", "irgendein, jeder"], ["these", "diese (Mehrzahl)"], ["give", "geben"], ["day", "Tag"], ["most", "die meisten, am meisten"], ["us", "uns"]];
+const key='english2000-progress-v1', dayKey='english2000-day-v1';
+let state=JSON.parse(localStorage.getItem(key)||'{}'), idx=0, flipped=false, list=[];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(key,JSON.stringify(state));}
+function refreshList(){
+ const f=$('filter').value;
+ list=words.map((w,i)=>i).filter(i=>f==='all'||(f==='new'&&!state[i])||(f==='missed'&&state[i]==='missed')||(f==='known'&&state[i]==='known'));
+ if(idx>=list.length)idx=0; render();
+}
+function render(){
+ $('total').textContent=words.length;
+ $('known').textContent=Object.values(state).filter(x=>x==='known').length;
+ $('review').textContent=Object.values(state).filter(x=>x==='missed').length;
+ let done=Object.keys(state).length, pct=Math.round(done/words.length*100);
+ $('pct').textContent=pct+' %';$('bar').style.width=pct+'%';
+ if(!list.length){$('front').textContent='Keine Karten';$('back').textContent='';$('hint').textContent='Wähle einen anderen Filter.';$('counter').textContent='0 Karten';return;}
+ const w=words[list[idx]], en=$('direction').value==='en';
+ $('side').textContent=flipped?(en?'Deutsche Übersetzung':'Englisches Wort'):(en?'Englisches Wort':'Deutsche Übersetzung');
+ $('front').textContent=flipped?(en?w[1]:w[0]):(en?w[0]:w[1]);
+ $('back').textContent='';$('hint').textContent=flipped?'Tippe auf „Gewusst“ oder „Noch üben“':'Tippe auf die Karte, um die Lösung zu sehen';
+ $('counter').textContent=`Karte ${idx+1} von ${list.length}`;
+ const today=new Date().toISOString().slice(0,10), daily=JSON.parse(localStorage.getItem(dayKey)||'{}');
+ if(daily.date!==today){daily.date=today;daily.count=0;localStorage.setItem(dayKey,JSON.stringify(daily));}
+ $('dailyText').textContent=Math.min(daily.count,20)+' / 20';$('dailyBar').style.width=Math.min(daily.count/20*100,100)+'%';
+}
+function flip(){if(!list.length)return;flipped=!flipped;const w=words[list[idx]],en=$('direction').value==='en';$('back').textContent=flipped?(en?w[1]:w[0]):'';$('hint').textContent=flipped?'Bewerte dein Wissen mit den Tasten darunter':'Tippe auf die Karte, um die Lösung zu sehen';}
+function rate(value){if(!list.length)return;let id=list[idx];state[id]=value;save();if(value==='known'){let today=new Date().toISOString().slice(0,10),d=JSON.parse(localStorage.getItem(dayKey)||'{}');if(d.date!==today)d={date:today,count:0};d.count++;localStorage.setItem(dayKey,JSON.stringify(d));}flipped=false;idx=(idx+1)%list.length;render();}
+$('flashcard').addEventListener('click',flip);$('flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+$('know').onclick=()=>rate('known');$('miss').onclick=()=>rate('missed');
+$('next').onclick=()=>{if(list.length){idx=(idx+1)%list.length;flipped=false;render();}};
+$('prev').onclick=()=>{if(list.length){idx=(idx-1+list.length)%list.length;flipped=false;render();}};
+$('filter').onchange=()=>{idx=0;flipped=false;refreshList();};
+$('direction').onchange=()=>{flipped=false;render();};
+refreshList();
+</script></body></html>
